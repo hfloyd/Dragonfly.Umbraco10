@@ -10,14 +10,14 @@
 		<PackageId>Dragonfly.Umbraco10</PackageId>
 		<Title>Dragonfly Umbraco 10+ Helpers</Title>
 		<Product>Dragonfly Umbraco Helpers</Product>
-		<Description>A collection of Umbraco Helpers &amp; Models (min. Umbraco 17.0.0)</Description>
+		<Description>A collection of Umbraco Helpers &amp; Models (min. Umbraco 18.0.0)</Description>
 
 		<PackageProjectUrl>https://dragonflylibraries.com/umbraco-packages/umbraco-helpers/</PackageProjectUrl>
 		<RepositoryType>GIT</RepositoryType>
 		<RepositoryUrl>https://github.com/hfloyd/Dragonfly.Umbraco10</RepositoryUrl>
 
 		<PackageIcon>Dragonfly-UmbracoHelpers-128.png</PackageIcon>
-		<PackageTags>Umbraco;umbraco-marketplace;Umbraco-17</PackageTags>
+		<PackageTags>Umbraco;umbraco-marketplace;Umbraco-18</PackageTags>
 
 	</PropertyGroup>
 
@@ -36,9 +36,9 @@
 	<PropertyGroup>
 		<RootNamespace>Dragonfly</RootNamespace>
 		<AssemblyName>Dragonfly.Umbraco10</AssemblyName>
-		<VersionPrefix>17.0.0</VersionPrefix>
+		<VersionPrefix>18.0.0</VersionPrefix>
 		<VersionSuffix Condition="'$(Configuration)'=='Debug'">prerelease$([System.DateTime]::UtcNow.ToString(`yyyy-MM-dd-HH-mm`))</VersionSuffix>
-		<PackageReleaseNotes>Version number changed to match Umbraco: 17.x is for Umbraco 17. Same code as 2.1.0.</PackageReleaseNotes>
+		<PackageReleaseNotes>Version number changed to match Umbraco: 18.x is for Umbraco 18. Breaking change: Development.GetTemplateAlias(int?, IFileService) is replaced by Development.GetTemplateAliasAsync(int?, ITemplateService), because Umbraco 18 removed IFileService.</PackageReleaseNotes>
 		
 		<IncludeSymbols>True</IncludeSymbols>
 		<SymbolPackageFormat>symbols.nupkg</SymbolPackageFormat>
@@ -62,10 +62,10 @@
 	</ItemGroup>
 
 	<!-- Packages-->
-	<!--Umbraco 17-->
+	<!--Umbraco 18-->
 	<ItemGroup>
-		<PackageReference Include="Umbraco.Cms.Core" Version="[17.0.0,18.0.0)" />
-		<PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.0.0,18.0.0)" PrivateAssets="All" />
+		<PackageReference Include="Umbraco.Cms.Core" Version="[18.0.0,19.0.0)" />
+		<PackageReference Include="Umbraco.Cms.Web.Common" Version="[18.0.0,19.0.0)" PrivateAssets="All" />
 	</ItemGroup>
 
 	<!--Any Umbraco Version -->

@@ -15,7 +15,7 @@ public class PackageContentsTests
 	private const string PackageId = "Dragonfly.Umbraco10";
 	private const string AssemblyFile = "Dragonfly.Umbraco10.dll";
 	private static readonly string[] TargetFrameworks = ["net10.0"];
-	private const string UmbracoCoreRange = "[17.0.0, 18.0.0)";
+	private const string UmbracoCoreRange = "[18.0.0, 19.0.0)";
 
 	private static readonly Lazy<string> PackagePath = new(FindPackage);
 

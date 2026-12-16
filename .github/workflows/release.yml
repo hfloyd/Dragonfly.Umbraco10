@@ -1,6 +1,6 @@
 name: Release Package
 
-# Publishes to nuget.org when a version tag is pushed, e.g. 17.0.1 or 17.1.0-beta1 (no "v" prefix).
+# Publishes to nuget.org when a version tag is pushed, e.g. 18.0.1 or 18.1.0-beta1 (no "v" prefix).
 # The tag is the package version. See RELEASING.md.
 # Publishing uses NuGet Trusted Publishing: no API key is stored. The nuget.org policy is tied to this
 # repository and this file name (release.yml), so renaming the file breaks publishing.
@@ -29,12 +29,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Check the tag is a 17.x version
+      - name: Check the tag is a 18.x version
         # Guards against tagging this branch with a version meant for another current/vNN branch.
         run: |
           major="${VERSION%%.*}"
-          if [ "$major" != "17" ]; then
-            echo "::error::Tag $VERSION is not a 17.x version. Tags for other Umbraco majors belong on their own current/vNN branch."
+          if [ "$major" != "18" ]; then
+            echo "::error::Tag $VERSION is not a 18.x version. Tags for other Umbraco majors belong on their own current/vNN branch."
             exit 1
           fi
 
