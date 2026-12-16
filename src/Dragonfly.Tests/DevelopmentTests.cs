@@ -1,0 +1,74 @@
+using Dragonfly.UmbracoHelpers;
+using NSubstitute;
+using Umbraco.Cms.Core.Models;
+using Umbraco.Cms.Core.Models.PublishedContent;
+using Umbraco.Cms.Core.Services;
+
+namespace Dragonfly.Tests;
+
+public class DevelopmentTests
+{
+	private static IMediaService MediaServiceWith(params (int Id, string Name)[] items)
+	{
+		var mediaService = Substitute.For<IMediaService>();
+		foreach (var (id, name) in items)
+		{
+			var media = Substitute.For<IMedia>();
+			media.Name.Returns(name);
+			mediaService.GetById(id).Returns(media);
+		}
+		return mediaService;
+	}
+
+	private static IPublishedContent MediaNode(string path)
+	{
+		var node = Substitute.For<IPublishedContent>();
+		node.ItemType.Returns(PublishedItemType.Media);
+		node.Path.Returns(path);
+		return node;
+	}
+
+	[Fact]
+	public void MediaPath_JoinsAncestorNamesAndSkipsRoot()
+	{
+		var mediaService = MediaServiceWith((1100, "Images"), (1101, "Products"), (1102, "Widget.jpg"));
+
+		var path = Development.MediaPath(MediaNode("-1,1100,1101,1102"), mediaService, out var error);
+
+		Assert.Equal("Images » Products » Widget.jpg", path);
+		Assert.Equal("", error);
+	}
+
+	[Fact]
+	public void MediaPath_UsesGivenSeparator()
+	{
+		var mediaService = MediaServiceWith((1100, "Images"), (1101, "Widget.jpg"));
+
+		var path = Development.MediaPath(MediaNode("-1,1100,1101"), mediaService, out _, " / ");
+
+		Assert.Equal("Images / Widget.jpg", path);
+	}
+
+	[Fact]
+	public void MediaPath_ReturnsErrorWhenAMediaItemIsMissing()
+	{
+		var mediaService = MediaServiceWith((1100, "Images"));
+		mediaService.GetById(1999).Returns((IMedia?)null);
+
+		var path = Development.MediaPath(MediaNode("-1,1100,1999"), mediaService, out var error);
+
+		Assert.StartsWith("Unable to generate node path.", path);
+		Assert.NotEqual("", error);
+	}
+
+	[Theory]
+	[InlineData("<p>One</p>", false, "One ")]
+	[InlineData("<p>One</p><p>Two</p>", true, "One <br/>Two ")]
+	[InlineData("<p>One</p><p>Two</p>", false, "One Two ")]
+	[InlineData("No paragraphs", true, "No paragraphs")]
+	[InlineData("", true, "")]
+	public void StripParagraphTags_RemovesParagraphs(string html, bool replaceWithBr, string expected)
+	{
+		Assert.Equal(expected, html.StripParagraphTags(replaceWithBr));
+	}
+}

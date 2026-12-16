@@ -7,7 +7,16 @@ A collection of Umbraco 10 Helpers/Models created by [Heather Floyd](https://www
 
 
 ## Versions ##
-This package is designed to work with Umbraco 10, 11, & 12. [View all available versions](https://DragonflyLibraries.com/umbraco-packages/umbraco-helpers/#Versions).
+The package major version matches the Umbraco major version:
+
+| Umbraco | Package version |
+|---|---|
+| 18 | 18.x |
+| 17 | 17.x |
+| 13 | 13.x |
+| 10-12, 14-16 | 2.1.0 |
+
+[View all available versions](https://DragonflyLibraries.com/umbraco-packages/umbraco-helpers/#Versions).
 
 ## Installation ##
 
