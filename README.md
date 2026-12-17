@@ -243,7 +243,7 @@ var cta = Model.Value<Link>("callToAction");
 
 ### Macros ###
 
-`Dragonfly.UmbracoHelpers.Macros`: reads typed values from an `IDictionary<string, object>`. These were written for macro parameters, which Umbraco removed in version 14, but they work on any dictionary of that type. The key must exist in the dictionary; the defaults apply when its value is null or empty.
+`Dragonfly.UmbracoHelpers.Macros`: reads typed values from an `IDictionary<string, object>`. Use them with macro parameters (for example `Model.MacroParameters` in a macro partial view) or any dictionary of that type. The key must exist in the dictionary; the defaults apply when its value is null or empty.
 
 | Method | Returns | Description |
 |---|---|---|
