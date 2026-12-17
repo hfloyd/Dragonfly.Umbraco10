@@ -36,9 +36,9 @@
 	<PropertyGroup>
 		<RootNamespace>Dragonfly</RootNamespace>
 		<AssemblyName>Dragonfly.Umbraco10</AssemblyName>
-		<VersionPrefix>17.0.0</VersionPrefix>
+		<VersionPrefix>17.0.1</VersionPrefix>
 		<VersionSuffix Condition="'$(Configuration)'=='Debug'">prerelease$([System.DateTime]::UtcNow.ToString(`yyyy-MM-dd-HH-mm`))</VersionSuffix>
-		<PackageReleaseNotes>Version number changed to match Umbraco: 17.x is for Umbraco 17. Same code as 2.1.0.</PackageReleaseNotes>
+		<PackageReleaseNotes>LinkTierBuilderService.BuildLinkTier uses the Children() extension instead of the IPublishedContent.Children property, which is removed in Umbraco 18.</PackageReleaseNotes>
 		
 		<IncludeSymbols>True</IncludeSymbols>
 		<SymbolPackageFormat>symbols.nupkg</SymbolPackageFormat>
