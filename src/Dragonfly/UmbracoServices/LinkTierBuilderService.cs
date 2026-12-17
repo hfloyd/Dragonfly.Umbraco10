@@ -99,7 +99,7 @@
 
 			if (TierLevel > MaxLevel && MaxLevel != 0) return tier;
 
-			foreach (var item in TierContentItem.Children.ToList().Where(x => x.IsVisible() && (ContentHasTemplate(x) || (IncludeContentWithoutTemplate && x.IsVisible())) && !ExcludeDocumentTypes.Contains(x.ContentType.Alias)))
+			foreach (var item in TierContentItem.Children().ToList().Where(x => x.IsVisible() && (ContentHasTemplate(x) || (IncludeContentWithoutTemplate && x.IsVisible())) && !ExcludeDocumentTypes.Contains(x.ContentType.Alias)))
 			{
 				var newTier = this.BuildLinkTier(item, ExcludeDocumentTypes, item.Level, MaxLevel);
 
