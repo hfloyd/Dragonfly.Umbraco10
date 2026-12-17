@@ -15,7 +15,7 @@
     <PackageReference Include="NSubstitute" Version="6.2.0" />
     <!-- The package references Umbraco.Cms.Web.Common privately, because every Umbraco site already has it.
          Referencing it here gives the tests the same assemblies a site provides (e.g. HtmlAgilityPack). -->
-    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.0.0,18.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[18.0.0,19.0.0)" />
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>

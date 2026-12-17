@@ -4,6 +4,7 @@
 	using System;
 	using System.Collections.Generic;
 	using System.Linq;
+	using System.Threading.Tasks;
 	using Microsoft.AspNetCore.Html;
 	using Umbraco.Cms.Core;
 	using Umbraco.Cms.Core.Models;
@@ -28,9 +29,9 @@
 		/// Get the Alias of a template from its ID. If the Id is null or zero, "NONE" will be returned.
 		/// </summary>
 		/// <param name="TemplateId">Integer Id of the Template </param>
-		/// <param name="UmbFileService"> Umbraco File Service</param>
+		/// <param name="UmbTemplateService"> Umbraco Template Service</param>
 		/// <returns> Alias of the template, or "NONE" if missing </returns>
-		public static string GetTemplateAlias(int? TemplateId, IFileService UmbFileService)
+		public static async Task<string> GetTemplateAliasAsync(int? TemplateId, ITemplateService UmbTemplateService)
 		{
 			//var umbFileService = ApplicationContext.Current.Services.FileService;
 			string templateAlias;
@@ -41,7 +42,7 @@
 			}
 			else
 			{
-				var lookupTemplate = UmbFileService.GetTemplate(Convert.ToInt32(TemplateId));
+				var lookupTemplate = await UmbTemplateService.GetAsync(Convert.ToInt32(TemplateId));
 				templateAlias = lookupTemplate.Alias;
 			}
 

@@ -62,6 +62,27 @@ public class DevelopmentTests
 	}
 
 	[Theory]
+	[InlineData(null)]
+	[InlineData(0)]
+	public async Task GetTemplateAliasAsync_ReturnsNoneWithoutATemplateId(int? templateId)
+	{
+		var templateService = Substitute.For<ITemplateService>();
+
+		Assert.Equal("NONE", await Development.GetTemplateAliasAsync(templateId, templateService));
+	}
+
+	[Fact]
+	public async Task GetTemplateAliasAsync_ReturnsTheTemplatesAlias()
+	{
+		var template = Substitute.For<ITemplate>();
+		template.Alias.Returns("homePage");
+		var templateService = Substitute.For<ITemplateService>();
+		templateService.GetAsync(1050).Returns(template);
+
+		Assert.Equal("homePage", await Development.GetTemplateAliasAsync(1050, templateService));
+	}
+
+	[Theory]
 	[InlineData("<p>One</p>", false, "One ")]
 	[InlineData("<p>One</p><p>Two</p>", true, "One <br/>Two ")]
 	[InlineData("<p>One</p><p>Two</p>", false, "One Two ")]
