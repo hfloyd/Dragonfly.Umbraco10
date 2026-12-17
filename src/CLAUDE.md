@@ -30,6 +30,12 @@ dotnet build src/Dragonfly/Dragonfly.csproj -c Debug
 dotnet test --project src/Dragonfly.Tests/Dragonfly.Tests.csproj
 ```
 
+To check the built DLL against an Umbraco version, run the break scanner (from `tools/umbraco-break-scan/`). It lists every Umbraco type or member the DLL references that the given Umbraco DLLs don't have, and which helper methods use them:
+
+```powershell
+dotnet run -- <path to Dragonfly.Umbraco10.dll> <folder with the Umbraco DLLs>
+```
+
 Local builds never publish. `Custom.targets` only copies the `.nupkg` to `../../LocalNuGetPackages/` (skipped in CI). Publishing to NuGet.org happens only in `.github/workflows/release.yml` when Heather pushes a version tag; see `RELEASING.md`.
 
 ## Branches and Versions
