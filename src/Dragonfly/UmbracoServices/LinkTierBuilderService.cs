@@ -23,7 +23,7 @@
 		/// </summary>
 		public IEnumerable<string> NavDisplayNameProperties => _navDisplayNameProperties;
 
-		private IEnumerable<string> _navDisplayNameProperties;
+		private IEnumerable<string> _navDisplayNameProperties = new List<string>();
 
 
 		/// <summary>
@@ -61,7 +61,7 @@
 		public LinkTierBuilderService(IPublishedContent CurrentContent, IEnumerable<string> NavDisplayNamePropertyAliases)
 		{
 			_currentContent = CurrentContent;
-			_navDisplayNameProperties = NavDisplayNamePropertyAliases;
+			_navDisplayNameProperties = NavDisplayNamePropertyAliases ?? new List<string>();
 		}
 
 		#endregion
@@ -101,7 +101,7 @@
 
 			foreach (var item in TierContentItem.Children().ToList().Where(x => x.IsVisible() && (ContentHasTemplate(x) || (IncludeContentWithoutTemplate && x.IsVisible())) && !ExcludeDocumentTypes.Contains(x.ContentType.Alias)))
 			{
-				var newTier = this.BuildLinkTier(item, ExcludeDocumentTypes, item.Level, MaxLevel);
+				var newTier = this.BuildLinkTier(item, ExcludeDocumentTypes, item.Level, MaxLevel, IncludeContentWithoutTemplate);
 
 				if (this.AddingTier != null)
 				{
@@ -135,37 +135,45 @@
 		/// <returns></returns>
 		public IEnumerable<Link> BuildBreadCrumb(string LinkTextProperty = "", int MinLevel = 1, int MaxLevel = 0)
 		{
-			var linkText = _currentContent.Name;
+			var nodes = SelectBreadCrumbNodes(_currentContent.AncestorsOrSelf(), MinLevel, MaxLevel);
 
-			if (LinkTextProperty != "")
-			{
-				var linkTextPropVal = _currentContent.GetSafeString(LinkTextProperty);
-				if (linkTextPropVal != "")
-				{
-					linkText = linkTextPropVal;
-				}
-			}
-			else
-			{
-				linkText = this.GetNavDisplayName(_currentContent);
-			}
-
-			var currentLink = BuilderServiceNodeToLink(_currentContent);
-
-			//TODO - Fix this
 			var links = new List<Link>();
-
-			//if (CurrentContent.Level > MinLevel && CurrentContent.Parent != null)
-			//{
-			//    links.AddRange(this.BuildBreadCrumb(CurrentContent.Parent, LinkTextProperty, MinLevel, MaxLevel));
-			//}
-
-			//if (MaxLevel == 0 || CurrentContent.Level <= MaxLevel)
-			//{
-			//    links.Add(link);
-			//}
+			foreach (var node in nodes)
+			{
+				var link = BuilderServiceNodeToLink(node);
+				link.Name = GetBreadCrumbLinkText(node, LinkTextProperty);
+				links.Add(link);
+			}
 
 			return links;
+		}
+
+		/// <summary>
+		/// Filters and orders the nodes for a breadcrumb: from MinLevel down to MaxLevel (0 = no limit), top level first
+		/// </summary>
+		internal static IEnumerable<IPublishedContent> SelectBreadCrumbNodes(IEnumerable<IPublishedContent> AncestorsOrSelf, int MinLevel, int MaxLevel)
+		{
+			return AncestorsOrSelf
+				.Where(n => n.Level >= MinLevel && (MaxLevel == 0 || n.Level <= MaxLevel))
+				.OrderBy(n => n.Level)
+				.ToList();
+		}
+
+		/// <summary>
+		/// The text for a breadcrumb link: the LinkTextProperty value if it has one, otherwise the Nav Display Name
+		/// </summary>
+		internal string GetBreadCrumbLinkText(IPublishedContent Node, string LinkTextProperty)
+		{
+			if (!string.IsNullOrEmpty(LinkTextProperty))
+			{
+				var linkTextPropVal = Node.GetSafeString(LinkTextProperty);
+				if (!string.IsNullOrEmpty(linkTextPropVal))
+				{
+					return linkTextPropVal;
+				}
+			}
+
+			return this.GetNavDisplayName(Node);
 		}
 
 		#endregion

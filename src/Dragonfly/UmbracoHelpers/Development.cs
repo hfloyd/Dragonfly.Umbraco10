@@ -381,11 +381,11 @@
 				{
 					if (ReplaceWith != "")
 					{
-						HtmlNode replacementNode = HtmlNode.CreateNode(ReplaceWith);
-
-						foreach (var node in badNodes)
+						foreach (var node in badNodes.ToList())
 						{
-							doc.DocumentNode.ReplaceChild(replacementNode, node);
+							//A new replacement node for each match, replaced in its own parent (which might not be the document root)
+							HtmlNode replacementNode = HtmlNode.CreateNode(ReplaceWith);
+							node.ParentNode.ReplaceChild(replacementNode, node);
 						}
 					}
 					else
@@ -444,11 +444,11 @@
 				{
 					if (ReplaceWith != "")
 					{
-						HtmlNode replacementNode = HtmlNode.CreateNode(ReplaceWith);
-
-						foreach (var node in badNodes)
+						foreach (var node in badNodes.ToList())
 						{
-							doc.DocumentNode.ReplaceChild(replacementNode, node);
+							//A new replacement node for each match, replaced in its own parent (which might not be the document root)
+							HtmlNode replacementNode = HtmlNode.CreateNode(ReplaceWith);
+							node.ParentNode.ReplaceChild(replacementNode, node);
 						}
 					}
 					else

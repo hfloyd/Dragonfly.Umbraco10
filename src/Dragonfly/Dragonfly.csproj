@@ -36,9 +36,9 @@
 	<PropertyGroup>
 		<RootNamespace>Dragonfly</RootNamespace>
 		<AssemblyName>Dragonfly.Umbraco10</AssemblyName>
-		<VersionPrefix>18.0.0</VersionPrefix>
+		<VersionPrefix>18.0.1</VersionPrefix>
 		<VersionSuffix Condition="'$(Configuration)'=='Debug'">prerelease$([System.DateTime]::UtcNow.ToString(`yyyy-MM-dd-HH-mm`))</VersionSuffix>
-		<PackageReleaseNotes>Version number changed to match Umbraco: 18.x is for Umbraco 18. Breaking change: Development.GetTemplateAlias(int?, IFileService) is replaced by Development.GetTemplateAliasAsync(int?, ITemplateService), because Umbraco 18 removed IFileService.</PackageReleaseNotes>
+		<PackageReleaseNotes>Fixes: LinkTierBuilderService no longer throws when created without display name properties; BuildBreadCrumb now returns the breadcrumb links (it returned an empty list); BuildLinkTier applies IncludeContentWithoutTemplate at every level; StripScripts and StripIframes with ReplaceWith now replace nested elements; Macros.GetSafeParam* return the default for a missing key instead of throwing.</PackageReleaseNotes>
 		
 		<IncludeSymbols>True</IncludeSymbols>
 		<SymbolPackageFormat>symbols.nupkg</SymbolPackageFormat>
@@ -88,6 +88,11 @@
 		</None>
 	</ItemGroup>
 	-->
+
+	<!-- Lets the unit tests call internal helpers -->
+	<ItemGroup>
+		<InternalsVisibleTo Include="Dragonfly.Tests" />
+	</ItemGroup>
 
 	<!-- Included/Excluded Files -->
 	<ItemGroup>

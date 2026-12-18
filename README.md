@@ -243,7 +243,7 @@ var cta = Model.Value<Link>("callToAction");
 
 ### Macros ###
 
-`Dragonfly.UmbracoHelpers.Macros`: reads typed values from an `IDictionary<string, object>`. These were written for macro parameters, which Umbraco removed in version 14, but they work on any dictionary of that type. The key must exist in the dictionary; the defaults apply when its value is null or empty.
+`Dragonfly.UmbracoHelpers.Macros`: reads typed values from an `IDictionary<string, object>`. These were written for macro parameters, which Umbraco removed in version 14, but they work on any dictionary of that type. The defaults apply when the key is missing or its value is null or empty.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -347,9 +347,9 @@ var unique = pages.Distinct(new PublishedContentComparer());
 | Member | Description |
 |---|---|
 | `LinkTierBuilderService(IPublishedContent CurrentContent, IEnumerable<string> NavDisplayNamePropertyAliases)` | Constructor. `NavDisplayNamePropertyAliases` are property aliases to use for link text, in order of priority; when none have a value, the node name is used. |
-| `LinkTierBuilderService(IPublishedContent CurrentContent)` | Constructor without display name properties. `BuildLinkTier`, `BuildBreadCrumb` and `GetNavDisplayName` currently throw a `NullReferenceException` when the service is created this way, so use the other constructor, passing an empty list if you only want node names. |
-| `BuildLinkTier(IPublishedContent TierContentItem, string[] ExcludeDocumentTypes = null, int TierLevel = 0, int MaxLevel = 0, bool IncludeContentWithoutTemplate = false)` | Returns an `ILinkTier` for `TierContentItem` with its visible children (those without `umbracoNaviHide` set), built recursively. Items deeper than Umbraco node level `MaxLevel` are still listed but get no children of their own (`MaxLevel` 0 = no limit). Children of the excluded document types are left out, as are children without a template unless `IncludeContentWithoutTemplate` is true; that setting applies to the first level of children only. |
-| `BuildBreadCrumb(string LinkTextProperty = "", int MinLevel = 1, int MaxLevel = 0)` | Not finished: currently always returns an empty list. |
+| `LinkTierBuilderService(IPublishedContent CurrentContent)` | Constructor without display name properties: link text is the node name. |
+| `BuildLinkTier(IPublishedContent TierContentItem, string[] ExcludeDocumentTypes = null, int TierLevel = 0, int MaxLevel = 0, bool IncludeContentWithoutTemplate = false)` | Returns an `ILinkTier` for `TierContentItem` with its visible children (those without `umbracoNaviHide` set), built recursively. Items deeper than Umbraco node level `MaxLevel` are still listed but get no children of their own (`MaxLevel` 0 = no limit). Children of the excluded document types are left out, as are children without a template unless `IncludeContentWithoutTemplate` is true. |
+| `BuildBreadCrumb(string LinkTextProperty = "", int MinLevel = 1, int MaxLevel = 0)` | Returns `Link`s for the current page and its ancestors, top level first. `MinLevel` is the highest node level included (1 = site root); `MaxLevel` is the lowest (0 = no limit, so the current page is included). Link text is the `LinkTextProperty` value when it has one, otherwise `GetNavDisplayName`. |
 | `GetNavDisplayName(IPublishedContent Content)` | The value of the first `NavDisplayNameProperties` property that has a value, otherwise the node name. |
 | `NavDisplayNameProperties` | The display name property aliases passed to the constructor. |
 | `CurrentContent` | The page passed to the constructor. |
