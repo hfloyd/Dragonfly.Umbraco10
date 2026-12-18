@@ -19,6 +19,19 @@
         private const string ThisClassName = "Dragonfly.UmbracoHelpers.Macros";
 
         /// <summary>
+        /// The value for the key, or null if the dictionary is null or doesn't contain the key
+        /// </summary>
+        private static object GetValueOrNull(IDictionary<string, object> MacrosCollection, string Key)
+        {
+            if (MacrosCollection != null && Key != null && MacrosCollection.TryGetValue(Key, out var value))
+            {
+                return value;
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// Return an Object for a Macro Parameter
         /// </summary>
         /// <param name="MacrosCollection">ex: 'Model.MacroParameters'</param>
@@ -28,7 +41,8 @@
         public static object GetSafeParamObject(IDictionary<string, object> MacrosCollection, string Key,
             object DefaultNullValue = null)
         {
-            return MacrosCollection[Key] != null ? MacrosCollection[Key] : DefaultNullValue;
+            var value = GetValueOrNull(MacrosCollection, Key);
+            return value != null ? value : DefaultNullValue;
         }
 
         /// <summary>
@@ -41,7 +55,8 @@
         public static string GetSafeParamString(IDictionary<string, object> MacrosCollection, string Key,
             string DefaultNullValue = "")
         {
-            return MacrosCollection[Key] != null ? MacrosCollection[Key].ToString() : DefaultNullValue;
+            var value = GetValueOrNull(MacrosCollection, Key);
+            return value != null ? value.ToString() : DefaultNullValue;
         }
 
         /// <summary>
@@ -54,7 +69,7 @@
         public static HtmlString GetSafeParamHtmlString(IDictionary<string, object> MacrosCollection, string Key,
             string DefaultNullValue = "")
         {
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "")
             {
@@ -88,7 +103,7 @@
         public static int GetSafeParamInt(IDictionary<string, object> MacrosCollection, string Key,
             int DefaultNullValue = 0)
         {
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "")
             {
@@ -113,7 +128,7 @@
         public static bool GetSafeParamBool(IDictionary<string, object> MacrosCollection, string Key,
             bool DefaultNullValue = false)
         {
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "")
             {
@@ -148,7 +163,7 @@
         {
             var nodesList = new List<IPublishedContent>();
 
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "")
             {
@@ -180,7 +195,7 @@
         public static IPublishedContent GetSafeParamContent(IDictionary<string, object> MacrosCollection, string Key,
             UmbracoHelper UmbracoHelper)
         {
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "" && value.ToString() != "0")
             {
@@ -212,7 +227,7 @@
         {
             var nodesList = new List<IPublishedContent>();
 
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "")
             {
@@ -245,7 +260,7 @@
         public static IPublishedContent GetSafeParamMedia(IDictionary<string, object> MacrosCollection, string Key,
             UmbracoHelper UmbracoHelper)
         {
-            var value = MacrosCollection[Key];
+            var value = GetValueOrNull(MacrosCollection, Key);
 
             if (value != null && value.ToString() != "")
             {
