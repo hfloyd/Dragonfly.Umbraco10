@@ -38,7 +38,7 @@
 		<AssemblyName>Dragonfly.Umbraco10</AssemblyName>
 		<VersionPrefix>17.0.1</VersionPrefix>
 		<VersionSuffix Condition="'$(Configuration)'=='Debug'">prerelease$([System.DateTime]::UtcNow.ToString(`yyyy-MM-dd-HH-mm`))</VersionSuffix>
-		<PackageReleaseNotes>LinkTierBuilderService.BuildLinkTier uses the Children() extension instead of the IPublishedContent.Children property, which is removed in Umbraco 18.</PackageReleaseNotes>
+		<PackageReleaseNotes>LinkTierBuilderService.BuildLinkTier uses the Children() extension instead of the IPublishedContent.Children property, which is removed in Umbraco 18. Also fixes: LinkTierBuilderService no longer throws when created without display name properties; BuildBreadCrumb now returns the breadcrumb links (it returned an empty list); BuildLinkTier applies IncludeContentWithoutTemplate at every level; StripScripts and StripIframes with ReplaceWith now replace nested elements; Macros.GetSafeParam* return the default for a missing key instead of throwing.</PackageReleaseNotes>
 		
 		<IncludeSymbols>True</IncludeSymbols>
 		<SymbolPackageFormat>symbols.nupkg</SymbolPackageFormat>
@@ -88,6 +88,11 @@
 		</None>
 	</ItemGroup>
 	-->
+
+	<!-- Lets the unit tests call internal helpers -->
+	<ItemGroup>
+		<InternalsVisibleTo Include="Dragonfly.Tests" />
+	</ItemGroup>
 
 	<!-- Included/Excluded Files -->
 	<ItemGroup>
