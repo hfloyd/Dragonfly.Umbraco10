@@ -92,4 +92,34 @@ public class DevelopmentTests
 	{
 		Assert.Equal(expected, html.StripParagraphTags(replaceWithBr));
 	}
+
+	[Fact]
+	public void StripScripts_RemovesNestedScripts()
+	{
+		var html = "<div><p>Text</p><script>alert(1)</script></div>";
+
+		Assert.Equal("<div><p>Text</p></div>", html.StripScripts());
+	}
+
+	[Fact]
+	public void StripScripts_ReplacesEveryNestedScript()
+	{
+		var html = "<div><script>a()</script></div><p><script>b()</script></p>";
+
+		Assert.Equal("<div><span>removed</span></div><p><span>removed</span></p>", html.StripScripts("<span>removed</span>"));
+	}
+
+	[Fact]
+	public void StripScripts_ReplacesTopLevelScript()
+	{
+		Assert.Equal("<p>Hi</p><b>x</b>", "<p>Hi</p><script>a()</script>".StripScripts("<b>x</b>"));
+	}
+
+	[Fact]
+	public void StripIframes_ReplacesEveryNestedIframe()
+	{
+		var html = "<div><iframe src=\"a\"></iframe></div><div><iframe src=\"b\"></iframe></div>";
+
+		Assert.Equal("<div><em>video</em></div><div><em>video</em></div>", html.StripIframes("<em>video</em>"));
+	}
 }
